@@ -1,0 +1,72 @@
+{
+  "stats": {
+    "failed_ssh_logins": 58,
+    "web_requests": 174
+  },
+  "alerts": [
+    {
+      "severity": "Critical",
+      "type": "Successful login after brute force",
+      "ip": "198.51.100.77",
+      "mitre": "T1110 / T1078",
+      "detail": "9 failed attempts then SUCCESS for user 'deploy'. Treat account as compromised.",
+      "response": "Disable account, kill sessions, rotate credentials, review activity after login, block IP."
+    },
+    {
+      "severity": "High",
+      "type": "Unauthorized sudo attempt",
+      "ip": "-",
+      "mitre": "T1548",
+      "detail": "User 'www-data' attempted root command without sudo rights (service account abuse?).",
+      "response": "Investigate the process that spawned the shell; check web app for RCE; review file integrity."
+    },
+    {
+      "severity": "High",
+      "type": "SSH brute force",
+      "ip": "203.0.113.45",
+      "mitre": "T1110",
+      "detail": "46 failed logins across 6 username(s) (admin, oracle, root, test, ubuntu, user).",
+      "response": "Block IP at firewall, enable fail2ban, disable password auth (keys only), restrict SSH by IP."
+    },
+    {
+      "severity": "High",
+      "type": "SSH brute force",
+      "ip": "198.51.100.77",
+      "mitre": "T1110",
+      "detail": "9 failed logins across 1 username(s) (deploy).",
+      "response": "Block IP at firewall, enable fail2ban, disable password auth (keys only), restrict SSH by IP."
+    },
+    {
+      "severity": "High",
+      "type": "SQL Injection attempt",
+      "ip": "203.0.113.88",
+      "mitre": "T1190",
+      "detail": "12 malicious requests. Example: /products?id=1'%20OR%20'1'='1",
+      "response": "Use parameterized queries / output encoding, deploy WAF rule, block IP, validate input server-side."
+    },
+    {
+      "severity": "High",
+      "type": "Path traversal attempt",
+      "ip": "198.51.100.23",
+      "mitre": "T1083",
+      "detail": "6 malicious requests. Example: /download?file=../../../../etc/passwd",
+      "response": "Canonicalize paths, deny '..' sequences, run app with least privilege, block IP."
+    },
+    {
+      "severity": "Medium",
+      "type": "Cross-Site Scripting (XSS) attempt",
+      "ip": "203.0.113.90",
+      "mitre": "T1190",
+      "detail": "6 malicious requests. Example: /search?q=<script>alert(1)</script>",
+      "response": "Use parameterized queries / output encoding, deploy WAF rule, block IP, validate input server-side."
+    },
+    {
+      "severity": "Medium",
+      "type": "Web reconnaissance / scanner",
+      "ip": "198.51.100.150",
+      "mitre": "T1595",
+      "detail": "30 x 404 responses; scanner user-agent hits: 30.",
+      "response": "Rate-limit and block IP, hide admin paths, remove exposed files (.env, .git, backups)."
+    }
+  ]
+}
